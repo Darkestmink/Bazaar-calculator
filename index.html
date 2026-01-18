@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bazar Hisab | বাজার হিসাব - স্মার্ট ক্যালকুলেটর</title>
+    
+    <meta name="theme-color" content="#166534">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚖️</text></svg>">
+
+    <style>
+        :root {
+            --primary: #166534; /* BD Green */
+            --light: #dcfce7;
+            --bg: #f1f5f9;
+            --text: #1e293b;
+            --accent: #f59e0b;
+            --bkash: #e2136e;
+        }
+
+        body {
+            font-family: 'SolaimanLipi', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        /* HEADER */
+        header {
+            background: var(--primary);
+            color: white;
+            padding: 25px 15px 40px; /* Extra padding for overlap */
+            text-align: center;
+            border-bottom-left-radius: 25px;
+            border-bottom-right-radius: 25px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        h1 { margin: 0; font-size: 2rem; font-weight: bold; }
+        .subtitle { font-size: 0.9rem; opacity: 0.9; margin-top: 5px; }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 15px;
+        }
+
+        /* --- CALCULATOR CARD --- */
+        .app-box {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            margin-top: -35px; /* Overlap effect */
+        }
+
+        /* TABS (To switch between simple & calculator) */
+        .tab-container {
+            display: flex;
+            background: #f1f5f9;
+            padding: 4px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 8px;
+            text-align: center;
+            cursor: pointer;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            color: #64748b;
+        }
+
+        .tab.active {
+            background: white;
+            color: var(--primary);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        /* INPUT STYLES */
+        label {
+            font-size: 0.85rem;
+            color: #64748b;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 1rem;
+            outline: none;
+            box-sizing: border-box; /* Fix width issues */
+            transition: 0.3s;
+        }
+
+        input:focus { border-color: var(--primary); }
+
+        .row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .col { flex: 1; }
+
+        /* LIVE COST DISPLAY */
+        .live-cost-box {
+            background: #f0fdf4;
+            border: 1px dashed var(--primary);
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+            color: var(--primary);
+            font-weight: bold;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        button.add-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 10px;
+            font-weight: bold;
+            width: 100%;
+            font-size: 1.1rem;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(22, 101, 52, 0.3);
+        }
+
+        button.add-btn:active { transform: scale(0.98); }
+
+        /* LIST & TOTAL */
+        ul { list-style: none; padding: 0; margin-top: 25px; }
+        
+        li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 10px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .item-info small { color: #64748b; font-size: 0.8rem; display: block; }
+
+        .total-display {
+            background: #1e293b;
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.4rem;
+            margin-top: 25px;
+        }
+
+        /* AFFILIATE & DONATE (From previous code) */
+        .deals-section { margin-top: 35px; }
+        .deal-card {
+            background: white;
+            border: 2px dashed var(--accent);
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .deal-btn {
+            background: var(--accent);
+            color: black;
+            text-decoration: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 0.85rem;
+        }
+
+        /* Donate Box */
+        .donate-box {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            margin-top: 40px;
+            border: 1px solid #e2e8f0;
+        }
+        .bkash-box {
+            background: #fdf2f8;
+            border: 1px solid var(--bkash);
+            color: var(--bkash);
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: bold;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+
+        footer { text-align: center; margin-top: 40px; color: #94a3b8; padding-bottom: 20px; font-size: 0.8rem; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>বাজার হিসাব 🇧🇩</h1>
+    <div class="subtitle">স্মার্ট ক্যালকুলেটর ও ফ্যামিলি বাজেট</div>
+</header>
+
+<div class="container">
+
+    <div class="app-box">
+        <div class="tab-container">
+            <div class="tab active" onclick="switchTab('calc')">⚖️ মেপে কিনবো (Calculator)</div>
+            <div class="tab" onclick="switchTab('fix')">🏷️ ফিক্সড দাম (Fixed)</div>
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <label>পণ্যের নাম</label>
+            <input type="text" id="itemName" placeholder="যেমন: মুরগি, চাল, আলু">
+        </div>
+
+        <div id="calcMode">
+            <div style="margin-bottom: 15px;">
+                <label>দর (প্রতি কেজি)</label>
+                <input type="number" id="rateInput" placeholder="১ কেজির দাম কত?" oninput="calculate()">
+            </div>
+
+            <div class="row">
+                <div class="col">
+                    <label>কেজি (Kg)</label>
+                    <input type="number" id="kgInput" placeholder="0" oninput="calculate()">
+                </div>
+                <div class="col">
+                    <label>গ্রাম (Gm)</label>
+                    <input type="number" id="gmInput" placeholder="0" step="50" oninput="calculate()">
+                </div>
+            </div>
+
+            <div class="live-cost-box">
+                <span>দাম আসছে:</span>
+                <span style="font-size:1.2rem"><span id="liveCost">0</span> ৳</span>
+            </div>
+        </div>
+
+        <div id="fixMode" style="display:none; margin-bottom:15px;">
+            <label>মোট দাম</label>
+            <input type="number" id="fixedPriceInput" placeholder="দাম লিখুন">
+        </div>
+
+        <button class="add-btn" onclick="addItem()">+ লিস্টে যোগ করুন</button>
+
+        <ul id="list"></ul>
+
+        <div class="total-display">
+            মোট খরচ: <span id="total">0</span> টাকা
+        </div>
+    </div>
+
+    <div class="deals-section">
+        <div style="text-align:center; font-weight:bold; color:#475569; margin-bottom:10px;">🔥 আজকের সেরা অফার</div>
+        <div class="deal-card">
+            <div style="font-size:0.9rem;">
+                <strong>সয়াবিন তেল (৫ লিটার)</strong><br>
+                Daraz-এ আজকের ডিসকাউন্ট।
+            </div>
+            <a href="#" class="deal-btn">দাম দেখুন ></a>
+        </div>
+    </div>
+
+    <div class="donate-box">
+        <h3 style="margin:0; font-size:1.1rem; color:#334155;">Developer-কে সাপোর্ট করুন</h3>
+        <p style="font-size:0.85rem; color:#64748b;">অ্যাপটি ভালো লাগলে গিফট পাঠাতে পারেন।</p>
+        <div class="bkash-box" onclick="copyNumber()">
+            bKash (Personal): <span id="myNumber">015777280400</span> 📋
+        </div>
+    </div>
+
+</div>
+
+<footer>© 2026 Bazar Hisab BD</footer>
+
+<script>
+    let mode = 'calc'; // 'calc' or 'fix'
+    let items = JSON.parse(localStorage.getItem('bazarItemsV2')) || [];
+    const listEl = document.getElementById('list');
+    const totalEl = document.getElementById('total');
+
+    // Tab Switching
+    function switchTab(selectedMode) {
+        mode = selectedMode;
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        event.target.classList.add('active');
+
+        if(mode === 'calc') {
+            document.getElementById('calcMode').style.display = 'block';
+            document.getElementById('fixMode').style.display = 'none';
+        } else {
+            document.getElementById('calcMode').style.display = 'none';
+            document.getElementById('fixMode').style.display = 'block';
+        }
+    }
+
+    // Live Calculation
+    function calculate() {
+        const rate = parseFloat(document.getElementById('rateInput').value) || 0;
+        const kg = parseFloat(document.getElementById('kgInput').value) || 0;
+        const gm = parseFloat(document.getElementById('gmInput').value) || 0;
+
+        const totalWeight = kg + (gm / 1000);
+        const cost = Math.round(rate * totalWeight);
+        
+        document.getElementById('liveCost').innerText = cost;
+        return { cost, weightText: `${kg > 0 ? kg + 'kg ' : ''}${gm > 0 ? gm + 'gm' : ''}` };
+    }
+
+    // Add Item
+    function addItem() {
+        const name = document.getElementById('itemName').value;
+        let finalPrice = 0;
+        let details = "";
+
+        if (mode === 'calc') {
+            const calcData = calculate();
+            finalPrice = calcData.cost;
+            details = `দর: ${document.getElementById('rateInput').value}৳ | ওজন: ${calcData.weightText}`;
+        } else {
+            finalPrice = parseFloat(document.getElementById('fixedPriceInput').value);
+            details = "ফিক্সড দাম";
+        }
+
+        if (name && finalPrice > 0) {
+            items.push({ name, price: finalPrice, details });
+            // Reset Inputs
+            document.getElementById('itemName').value = "";
+            document.getElementById('rateInput').value = "";
+            document.getElementById('kgInput').value = "";
+            document.getElementById('gmInput').value = "";
+            document.getElementById('fixedPriceInput').value = "";
+            document.getElementById('liveCost').innerText = "0";
+            
+            render();
+        }
+    }
+
+    // Render List
+    function render() {
+        listEl.innerHTML = "";
+        let total = 0;
+        
+        items.forEach((item, idx) => {
+            total += Number(item.price);
+            listEl.innerHTML += `
+                <li>
+                    <div class="item-info">
+                        <span style="font-weight:bold; font-size:1.05rem;">${item.name}</span>
+                        <small>${item.details}</small>
+                    </div>
+                    <div style="display:flex; align-items:center;">
+                        <span style="font-weight:bold; color:#166534;">${item.price} ৳</span>
+                        <button onclick="remove(${idx})" style="color:red; background:none; border:none; margin-left:10px; font-size:1.2rem;">&times;</button>
+                    </div>
+                </li>
+            `;
+        });
+        
+        totalEl.innerText = total.toLocaleString();
+        localStorage.setItem('bazarItemsV2', JSON.stringify(items));
+    }
+
+    function remove(idx) {
+        items.splice(idx, 1);
+        render();
+    }
+
+    function copyNumber() {
+        const num = document.getElementById("myNumber").innerText;
+        navigator.clipboard.writeText(num);
+        alert("Number Copied! (নম্বর কপি হয়েছে)");
+    }
+
+    render();
+</script>
+
+</body>
+</html>
